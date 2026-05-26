@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Market War</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>Market War</h1>
+          <p>多人在线虚拟股市游戏，仅使用模拟资产，不构成投资建议。</p>
+        </div>
+        <div class="status">
+          <span id="connection">离线</span>
+          <span id="tick">Tick 0</span>
+          <span id="marketStatus">OPEN</span>
+        </div>
+      </section>
+
+      <section id="authPanel" class="auth-grid">
+        <form id="loginForm" class="panel">
+          <h2>登录</h2>
+          <input name="email" type="email" placeholder="邮箱" value="admin@example.com" required />
+          <input name="password" type="password" placeholder="密码" value="admin123456" required />
+          <button type="submit">登录</button>
+        </form>
+        <form id="registerForm" class="panel">
+          <h2>注册</h2>
+          <input name="email" type="email" placeholder="邮箱" required />
+          <input name="nickname" placeholder="昵称" maxlength="24" required />
+          <input name="password" type="password" placeholder="至少 8 位密码" required />
+          <button type="submit">注册并进入</button>
+        </form>
+      </section>
+
+      <section id="gamePanel" class="game hidden">
+        <aside class="panel stock-list">
+          <div class="panel-head">
+            <h2>股票</h2>
+            <span id="marketIndex">指数 --</span>
+          </div>
+          <div id="stocks"></div>
+        </aside>
+
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <h2 id="selectedTitle">选择股票</h2>
+            <span id="selectedPrice">--</span>
+          </div>
+          <canvas id="chart" width="860" height="360"></canvas>
+          <div class="news">
+            <h3>全服新闻</h3>
+            <ul id="news"></ul>
+          </div>
+        </section>
+
+        <aside class="panel trade-panel">
+          <div class="panel-head">
+            <h2 id="nickname">玩家</h2>
+            <button id="logoutBtn" class="ghost">退出</button>
+          </div>
+          <div class="metrics">
+            <div><span>现金</span><strong id="cash">--</strong></div>
+            <div><span>总资产</span><strong id="equity">--</strong></div>
+            <div><span>得分</span><strong id="score">--</strong></div>
+          </div>
+          <form id="orderForm" class="order-form">
+            <label>数量</label>
+            <input name="quantity" type="number" min="1" step="1" value="10" />
+            <div class="order-actions">
+              <button name="side" value="BUY" type="submit">买入</button>
+              <button name="side" value="SELL" type="submit" class="sell">卖出</button>
+            </div>
+          </form>
+          <h3>持仓</h3>
+          <div id="positions" class="positions"></div>
+          <h3>排行榜</h3>
+          <ol id="leaderboard" class="leaderboard"></ol>
+        </aside>
+
+        <section class="panel chat-panel">
+          <div id="chatMessages"></div>
+          <form id="chatForm">
+            <input name="message" maxlength="200" placeholder="全服聊天..." />
+            <button type="submit">发送</button>
+          </form>
+        </section>
+
+        <section id="adminPanel" class="panel admin-panel hidden">
+          <h2>Admin</h2>
+          <form id="newsForm">
+            <input name="title" placeholder="新闻标题" />
+            <input name="description" placeholder="新闻内容" />
+            <button type="submit">发布新闻</button>
+          </form>
+          <div class="admin-actions">
+            <button data-status="OPEN">开盘</button>
+            <button data-status="PAUSED">暂停</button>
+            <button data-status="CLOSED">收盘</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
